@@ -38,11 +38,6 @@ button {
   cursor: pointer;
 }
 
-.clear {
-  background: #dc3545;
-  color: #fff;
-}
-
 .back {
   background: #007BFF;
   color: #fff;
@@ -55,7 +50,6 @@ button {
 
 <h1>History</h1>
 
-<button class="clear" onclick="clearHistory()">Clear All</button>
 <button class="back" onclick="goBack()">⬅ Back</button>
 
 <div id="historyContainer"></div>
@@ -86,13 +80,6 @@ function loadHistory() {
 
     container.appendChild(div);
   });
-}
-
-function clearHistory() {
-  if (confirm('Clear entire history?')) {
-    localStorage.removeItem(HISTORY_KEY);
-    loadHistory();
-  }
 }
 
 function goBack() {
