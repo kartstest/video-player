@@ -45,12 +45,39 @@ border-radius:5px;
 position:relative;
 }
 
-.clear-input{
+.textarea-actions{
 position:absolute;
 right:10px;
 bottom:10px;
+display:flex;
+gap:6px;
+}
+
+.clear-input{
 padding:5px 10px;
 font-size:13px;
+}
+
+.page-arrow{
+position:fixed;
+left:12px;
+z-index:10;
+width:42px;
+height:42px;
+padding:0;
+font-size:22px;
+}
+
+.page-arrow:hover{
+background:#0056b3;
+}
+
+#topArrow{
+top:12px;
+}
+
+#bottomArrow{
+bottom:12px;
 }
 
 input{
@@ -116,7 +143,10 @@ margin-bottom:25px;
 
 <div class="textarea-container">
 <textarea id="iframeList" placeholder="Paste iframe embed codes here (one per line)"></textarea>
+<div class="textarea-actions">
+<button type="button" class="clear-input" onclick="pasteList()">Paste</button>
 <button type="button" class="clear-input" onclick="clearList()">Clear</button>
+</div>
 </div>
 
 <div class="row">
@@ -135,6 +165,9 @@ margin-bottom:25px;
 </div>
 
 <div id="videoContainer"></div>
+
+<button type="button" id="topArrow" class="page-arrow" aria-label="Scroll to top" title="Scroll to top" onclick="scrollToTop()">↑</button>
+<button type="button" id="bottomArrow" class="page-arrow" aria-label="Scroll to bottom" title="Scroll to bottom" onclick="scrollToBottom()">↓</button>
 
 <script>
 
@@ -206,6 +239,33 @@ iframeArray = [];
 totalCount = 0;
 loadedCount = 0;
 updateProgress();
+
+}
+
+async function pasteList(){
+
+if(!navigator.clipboard || !navigator.clipboard.readText){
+alert("Clipboard access is unavailable. Use a secure connection and allow clipboard access.");
+return;
+}
+
+try{
+document.getElementById("iframeList").value = await navigator.clipboard.readText();
+}catch(error){
+alert("Unable to read the clipboard. Allow clipboard access and try again.");
+}
+
+}
+
+function scrollToTop(){
+
+window.scrollTo({top:0, behavior:"smooth"});
+
+}
+
+function scrollToBottom(){
+
+window.scrollTo({top:document.documentElement.scrollHeight, behavior:"smooth"});
 
 }
 
